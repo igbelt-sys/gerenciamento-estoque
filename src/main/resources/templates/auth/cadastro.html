@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cadastro | Sistema de Estoque e Patrimonio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="senai-main">
+        <section class="senai-hero">
+            <div class="senai-shell senai-shell-center">
+                <div class="senai-card senai-card-auth">
+                    <h1 class="senai-title senai-title-auth">Cadastro</h1>
+                    <p class="senai-subtitle senai-subtitle-auth">Crie sua conta (somente NIF autorizado).</p>
+
+                    <div th:if="${erro}" class="senai-alert senai-alert-error" role="alert">
+                        <p th:text="${erro}"></p>
+                    </div>
+
+                    <div th:if="${sucesso}" class="senai-alert senai-alert-success" role="status">
+                        <p th:text="${sucesso}"></p>
+                    </div>
+
+                    <form th:action="@{/cadastro}" method="post" class="senai-form" autocomplete="on">
+                        <label class="senai-label" for="nome">Nome</label>
+                        <input class="senai-input" type="text" id="nome" name="nome" placeholder="Digite seu nome" required maxlength="120"/>
+
+                        <label class="senai-label" for="nif">NIF</label>
+                        <input class="senai-input" type="text" id="nif" name="nif" placeholder="Digite seu NIF" required maxlength="20"/>
+
+                        <label class="senai-label" for="senha">Senha</label>
+                        <input class="senai-input" type="password" id="senha" name="senha" placeholder="Crie uma senha" required minlength="4"/>
+
+                        <button class="senai-button senai-button-full" type="submit">Criar conta</button>
+                    </form>
+
+                    <p class="senai-auth-link">
+                        Ja tem conta?
+                        <a class="senai-link" th:href="@{/login}">Fazer login</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Categorias | Sistema de Estoque e Patrimonio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="senai-main">
+        <section class="senai-hero">
+            <div class="senai-shell senai-shell-stack">
+                <div class="senai-page-top">
+                    <div>
+                        <h1 class="senai-title senai-title-auth">Categorias</h1>
+                        <p class="senai-subtitle senai-subtitle-auth">Cadastre e visualize as categorias.</p>
+                    </div>
+                    <a class="senai-link" th:href="@{/app}">Voltar para a area interna</a>
+                </div>
+
+                <div class="senai-grid">
+                    <div class="senai-card">
+                        <h2 class="senai-section-title">Nova categoria</h2>
+
+                        <div th:if="${erro}" class="senai-alert senai-alert-error" role="alert">
+                            <p th:text="${erro}"></p>
+                        </div>
+
+                        <div th:if="${sucesso}" class="senai-alert senai-alert-success" role="status">
+                            <p th:text="${sucesso}"></p>
+                        </div>
+
+                        <form th:action="@{/app/categorias}" method="post" class="senai-form" th:object="${categoria}">
+                            <label class="senai-label" for="nome">Nome</label>
+                            <input class="senai-input" type="text" id="nome" th:field="*{nome}" placeholder="Ex.: Papelaria" required maxlength="120"/>
+
+                            <label class="senai-label" for="descricao">Descricao</label>
+                            <input class="senai-input" type="text" id="descricao" th:field="*{descricao}" placeholder="Ex.: Materiais de uso diario" required maxlength="255"/>
+
+                            <button class="senai-button senai-button-full" type="submit">Salvar categoria</button>
+                        </form>
+                    </div>
+
+                    <div class="senai-card">
+                        <h2 class="senai-section-title">Lista de categorias</h2>
+
+                        <div th:if="${#lists.isEmpty(categorias)}" class="senai-empty">
+                            Nenhuma categoria cadastrada ainda.
+                        </div>
+
+                        <div th:if="${!#lists.isEmpty(categorias)}" class="senai-tabela-wrap">
+                            <table class="senai-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Descricao</th>
+                                        <th>Acoes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="item : ${categorias}">
+                                        <td th:text="${item.nome}"></td>
+                                        <td th:text="${item.descricao}"></td>
+                                        <td>
+                                            <form th:action="@{/app/categorias/{id}/excluir(id=${item.id})}" method="post">
+                                                <button class="senai-button senai-button-excluir" type="submit">Excluir</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

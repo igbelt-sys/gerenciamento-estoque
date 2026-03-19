@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Area Interna | Sistema de Estoque e Patrimonio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="senai-main">
+        <section class="senai-hero">
+            <div class="senai-shell senai-shell-center">
+                <div class="senai-card senai-card-full">
+                    <h1 class="senai-title senai-title-auth">Area interna</h1>
+                    <p class="senai-subtitle senai-subtitle-auth">Voce esta logado.</p>
+
+                    <p class="senai-auth-link" th:if="${nif}">
+                        <strong>NIF:</strong> <span th:text="${nif}"></span>
+                    </p>
+
+                    <div class="senai-actions senai-actions-gap">
+                        <a class="senai-button" th:href="@{/logout}">Logout</a>
+                        <a class="senai-link" th:href="@{/}">Voltar para a tela inicial</a>
+                    </div>
+
+                    <hr class="senai-divider"/>
+
+                    <h2 class="senai-section-title">Proximos passos</h2>
+                    <ul class="senai-list">
+                        <li>Criar as telas de Materiais, Categorias, Movimentacoes e Ativos.</li>
+                        <li>Conectar os botoes as rotas e aos endpoints da API.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Movimentacoes | Sistema de Estoque e Patrimonio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="senai-main">
+        <section class="senai-hero">
+            <div class="senai-shell senai-shell-stack">
+                <div class="senai-page-top">
+                    <div>
+                        <h1 class="senai-title senai-title-auth">Movimentacoes</h1>
+                        <p class="senai-subtitle senai-subtitle-auth">Registre entradas e saidas simples do estoque.</p>
+                    </div>
+                    <a class="senai-link" th:href="@{/app}">Voltar para a area interna</a>
+                </div>
+
+                <div class="senai-grid">
+                    <div class="senai-card">
+                        <h2 class="senai-section-title">Nova movimentacao</h2>
+
+                        <div th:if="${erro}" class="senai-alert senai-alert-error" role="alert">
+                            <p th:text="${erro}"></p>
+                        </div>
+
+                        <div th:if="${sucesso}" class="senai-alert senai-alert-success" role="status">
+                            <p th:text="${sucesso}"></p>
+                        </div>
+
+                        <form th:action="@{/app/movimentacoes}" method="post" class="senai-form" th:object="${movimentacao}">
+                            <label class="senai-label" for="item">Item</label>
+                            <input class="senai-input" type="text" id="item" th:field="*{item}" placeholder="Ex.: Caderno" required maxlength="120"/>
+
+                            <label class="senai-label" for="tipo">Tipo</label>
+                            <input class="senai-input" type="text" id="tipo" th:field="*{tipo}" placeholder="Ex.: Entrada" required maxlength="30"/>
+
+                            <label class="senai-label" for="quantidade">Quantidade</label>
+                            <input class="senai-input" type="number" id="quantidade" th:field="*{quantidade}" placeholder="0" required min="1"/>
+
+                            <label class="senai-label" for="data">Data</label>
+                            <input class="senai-input" type="text" id="data" th:field="*{data}" placeholder="Ex.: 12/03/2026" required maxlength="20"/>
+
+                            <button class="senai-button senai-button-full" type="submit">Salvar movimentacao</button>
+                        </form>
+                    </div>
+
+                    <div class="senai-card">
+                        <h2 class="senai-section-title">Lista de movimentacoes</h2>
+
+                        <div th:if="${#lists.isEmpty(movimentacoes)}" class="senai-empty">
+                            Nenhuma movimentacao cadastrada ainda.
+                        </div>
+
+                        <div th:if="${!#lists.isEmpty(movimentacoes)}" class="senai-tabela-wrap">
+                            <table class="senai-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Tipo</th>
+                                        <th>Quantidade</th>
+                                        <th>Data</th>
+                                        <th>Acoes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="item : ${movimentacoes}">
+                                        <td th:text="${item.item}"></td>
+                                        <td th:text="${item.tipo}"></td>
+                                        <td th:text="${item.quantidade}"></td>
+                                        <td th:text="${item.data}"></td>
+                                        <td>
+                                            <form th:action="@{/app/movimentacoes/{id}/excluir(id=${item.id})}" method="post">
+                                                <button class="senai-button senai-button-excluir" type="submit">Excluir</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
